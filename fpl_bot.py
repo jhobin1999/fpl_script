@@ -63,7 +63,8 @@ def produce_message():
         "Standings": f"https://draft.premierleague.com/api/league/{league_id}/details",
         "Draft Picks": f"https://draft.premierleague.com/api/draft/{league_id}/choices",
         "Transactions": f"https://draft.premierleague.com/api/draft/league/{league_id}/transactions",
-        "Waiver Pool": f"https://draft.premierleague.com/api/league/{league_id}/element-status"
+        "Waiver Pool": f"https://draft.premierleague.com/api/league/{league_id}/element-status",
+        "Trades": f"https://draft.premierleague.com/api/draft/league/{league_id}/trades"
     }
     
     current_gw = get_current_gameweek()
@@ -82,9 +83,11 @@ def produce_message():
                 print(f"✅ {name} : {response_keys}")
             elif name == "Transactions":
                 transactions = response_json.get("transactions", [])
-                data_service = AnalysisService(transactions, user_dict, player_dict, current_gw)
-                message = data_service.transaction_message()
+            elif name == "Trades":
+                trades = response_json.get("trades")
         else:
             print(f"❌ {name} failed with status code {response.status_code}")
+    data_service = AnalysisService(transactions, trades, user_dict, player_dict, current_gw)
+    message = data_service.transaction_message()
 
     return message
