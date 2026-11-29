@@ -84,7 +84,7 @@ class AnalysisService():
             formatted_blocks.append(f"{name}:\n" + "\n".join(messages))
 
         if trade_list:
-            formatted_blocks.append(f"🤝 GW{self._current_gw} Trades:\n")
+            formatted_blocks.append(f" 🚨🤝GW{self._current_gw} Trades🤝🚨:\n")
             formatted_blocks.append(f"\n".join(trade_list))
 
         return "\n\n".join(formatted_blocks)
